@@ -27,7 +27,7 @@ Clone the repository and open `index.html` in your browser.
 
 ### Option 2: Run a local static server
 ```bash
-git clone https://github.com/<your-username>/mind-arcade.git
+git clone https://github.com/Sarvansunny/mind-arcade.git
 cd mind-arcade
 python -m http.server 8080
 ```
