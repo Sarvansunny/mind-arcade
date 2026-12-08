@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MindArcade — Ad-free, offline-friendly open-source brain and focus mini-games for memory, attention, mental math, and pattern logic." />
+  <title>MindArcade — Brain &amp; Focus Mini-Games</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M20 24h8v8h-8zm16 0h8v8h-8zm-16 16h8v8h-8zm16 0h8v8h-8z' fill='%23e0e7ff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" id="brand-btn" class="brand" aria-label="MindArcade Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.95"/>
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.55"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.55"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.95"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>MindArcade</strong>
+            <small>Ad-free &middot; Offline-ready</small>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <div class="pill-stat" title="Total sessions completed locally">
+            <span class="pill-label">Sessions</span>
+            <strong id="stat-total-plays">0</strong>
+          </div>
+          <div class="pill-stat" title="Consecutive days played locally">
+            <span class="pill-label">Day Streak</span>
+            <strong id="stat-day-streak">0</strong>
+          </div>
+          <button type="button" id="sound-toggle" class="icon-btn" aria-pressed="true" title="Toggle sound effects">
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span class="btn-label">Sound</span>
+          </button>
+          <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false" title="Switch light or dark theme">
+            <span id="theme-icon" aria-hidden="true">☀️</span>
+            <span class="btn-label">Theme</span>
+          </button>
+          <button type="button" id="stats-reset-btn" class="icon-btn subtle" title="Reset local high scores">
+            <span aria-hidden="true">↺</span>
+            <span class="btn-label">Reset</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- Hub View -->
+      <section id="hub-view" class="hub-view" aria-labelledby="hub-heading">
+        <div class="hero">
+          <div class="hero-badge">Open-Source Cognitive Playground</div>
+          <h1 id="hub-heading">Sharpen memory, focus, math &amp; logic — with zero distractions.</h1>
+          <p class="hero-sub">
+            No ads, no tracking, no accounts, and no internet required. All progress stays safely in your browser.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter games by category">
+          <button type="button" class="filter-chip active" data-category="all" role="tab" aria-selected="true">All Games</button>
+          <button type="button" class="filter-chip" data-category="memory" role="tab" aria-selected="false">Memory</button>
+          <button type="button" class="filter-chip" data-category="focus" role="tab" aria-selected="false">Focus</button>
+          <button type="button" class="filter-chip" data-category="math" role="tab" aria-selected="false">Math</button>
+          <button type="button" class="filter-chip" data-category="logic" role="tab" aria-selected="false">Logic</button>
+        </div>
+
+        <div id="games-grid" class="games-grid" aria-live="polite"></div>
+
+        <section class="hub-footer-card" aria-label="Open source information">
+          <div>
+            <h2>Built to be forked &amp; expanded</h2>
+            <p>
+              Want to add a new mini-game? Each game is a single self-contained JavaScript module registered via
+              <code>MindArcade.registerGame(...)</code>. Check <code>CONTRIBUTING.md</code> for the 5-minute starter template.
+            </p>
+          </div>
+          <div class="shortcut-hints" aria-label="Keyboard shortcuts">
+            <span><kbd>Esc</kbd> Back to hub</span>
+            <span><kbd>1</kbd>–<kbd>4</kbd> Quick answer</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- Active Game View -->
+      <section id="stage-view" class="stage-view hidden" aria-live="polite">
+        <div class="stage-header">
+          <button type="button" id="back-to-hub-btn" class="back-btn">
+            <span aria-hidden="true">&larr;</span> All Games
+          </button>
+          <div class="stage-title-wrap">
+            <span id="stage-category" class="category-badge"></span>
+            <h2 id="stage-title">Game</h2>
+          </div>
+          <div class="stage-best">
+            <span>Best:</span>
+            <strong id="stage-best-score">0</strong>
+          </div>
+        </div>
+
+        <div id="game-stage" class="game-stage"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>MindArcade &middot; MIT Licensed &middot; 100% Client-Side &amp; Offline Friendly</p>
+    </footer>
+  </div>
+
+  <!-- Core -->
+  <script defer src="js/registry.js"></script>
+  <!-- Games -->
+  <script defer src="games/memory-grid.js"></script>
+  <script defer src="games/stroop-focus.js"></script>
+  <script defer src="games/mental-math.js"></script>
+  <script defer src="games/pattern-logic.js"></script>
+  <!-- App Shell -->
+  <script defer src="js/app.js"></script>
+</body>
+</html>
