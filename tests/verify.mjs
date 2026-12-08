@@ -176,6 +176,18 @@ test("registry records scores, best score, and day streak", () => {
   assert.equal(MindArcade.formatTime(0), "0:00");
 });
 
+test("el handles boolean disabled property without setting disabled=\"false\" attribute", () => {
+  const { sandbox } = loadMindArcadeSandbox();
+  const { el } = sandbox.MindArcade;
+
+  const enabledBtn = el("button", { disabled: false, text: "Click me" });
+  assert.equal(enabledBtn.disabled, false);
+  assert.equal(enabledBtn.getAttribute("disabled"), null);
+
+  const disabledBtn = el("button", { disabled: true, text: "Locked" });
+  assert.equal(disabledBtn.disabled, true);
+});
+
 test("every game mounts, starts a session, and unmounts without errors", () => {
   const { sandbox } = loadMindArcadeSandbox();
   const { MindArcade } = sandbox;

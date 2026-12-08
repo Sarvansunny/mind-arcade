@@ -224,7 +224,7 @@
             el("div", { className: "summary-box" }, [
               el("h3", { text: res.isNewBest ? "New Personal Best!" : "Sprint Complete" }),
               el("p", {
-                text: `You solved ${state.solved} problems with ${accuracy}% accuracy and a top streak of ${state.bestStreak}.`
+                text: `You solved ${state.solved} ${state.solved === 1 ? "problem" : "problems"} with ${accuracy}% accuracy and a top streak of ${state.bestStreak}.`
               }),
               el("div", { className: "hud-row", style: "width:100%" }, [
                 el("div", { className: "hud-box" }, [el("small", { text: "Score" }), el("strong", { text: String(state.score) })]),

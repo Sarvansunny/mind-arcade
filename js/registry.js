@@ -138,6 +138,8 @@
     }
   }
 
+  const BOOLEAN_PROPS = new Set(["disabled", "checked", "selected", "readOnly", "hidden", "required"]);
+
   function el(tag, attrs, children) {
     const node = global.document.createElement(tag);
     if (attrs) {
@@ -154,6 +156,8 @@
           Object.keys(val).forEach((dk) => {
             node.dataset[dk] = val[dk];
           });
+        } else if (BOOLEAN_PROPS.has(key)) {
+          node[key] = Boolean(val);
         } else {
           node.setAttribute(key, String(val));
         }
