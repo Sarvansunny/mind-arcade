@@ -73,4 +73,4 @@ Contributions are warmly welcomed—especially new brain/focus mini-games, acces
 
 ## License
 
-[MIT](LICENSE)
+(LICENSE)
